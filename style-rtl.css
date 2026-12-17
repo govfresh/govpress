@@ -1858,3 +1858,23 @@ object {
   font-style: italic;
   padding-right: 1.5em;
 }
+
+/*
+ * A block with its own background color but no text color (a quote,
+ * preformatted text or group with "White" or a light gray picked in the
+ * editor) keeps its light-mode text and link colors in dark mode. The
+ * author picked that background while seeing dark text on it, so dark
+ * mode shows the same thing instead of white text on a white box.
+ * Buttons are left out: WordPress gives them their own text color.
+ */
+@media (prefers-color-scheme: dark) {
+  .has-background:not(.has-text-color, .wp-block-button__link) {
+    color-scheme: light;
+    --color-text: #1c1d1f;
+    --color-text-muted: #4a4a4a;
+    --color-link: #1a4480;
+    --color-link-hover: #162e51;
+    --color-focus: #1a4480;
+    color: var(--color-text);
+  }
+}
