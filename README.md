@@ -81,7 +81,7 @@ Requires [Node.js](https://nodejs.org/) and [Grunt](https://gruntjs.com/).
 ```
 npm install
 npx grunt         # compile scss/style.scss to style.css
-npx grunt watch   # recompile on file changes
+npm run watch     # recompile scss on file changes (no autoprefixer; run npx grunt before committing)
 npx grunt release # compile, concat/minify JS, generate .pot and style-rtl.css
 ```
 

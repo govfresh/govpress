@@ -5,19 +5,16 @@ const sassLibrary = require('sass');
 
 module.exports = function(grunt) {
 
-  // load all tasks
-  require('load-grunt-tasks')(grunt, {scope: 'devDependencies'});
+  // load tasks
+  grunt.loadNpmTasks('grunt-sass');
   grunt.loadNpmTasks('@lodder/grunt-postcss');
+  grunt.loadNpmTasks('grunt-contrib-concat');
+  grunt.loadNpmTasks('grunt-contrib-uglify-es');
+  grunt.loadNpmTasks('grunt-wp-i18n');
+  grunt.loadNpmTasks('grunt-cssjanus');
 
   grunt.initConfig({
     pkg: grunt.file.readJSON('package.json'),
-    watch: {
-      files: ['assets/scss/**/*.scss', 'assets/js/**/*.js'],
-      tasks: ['sass', 'postcss', 'cssmin', 'concat', 'uglify'],
-      options: {
-        livereload: true,
-      },
-    },
     sass: {
       default: {
         options : {
