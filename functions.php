@@ -246,6 +246,8 @@ require get_template_directory() . '/inc/extras.php';
 /**
  * Customizer additions.
  */
+require get_template_directory() . '/inc/accessibility.php';
+
 require get_template_directory() . '/inc/customizer.php';
 
 /**

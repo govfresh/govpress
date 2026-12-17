@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T04:19:34+00:00\n"
+"POT-Creation-Date: 2026-12-17T04:49:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: govpress\n"
@@ -42,15 +42,15 @@ msgid "https://govfresh.com"
 msgstr ""
 
 #: 404.php:15
-msgid "That page can&rsquo;t be found."
+msgid "We can&rsquo;t find that page"
 msgstr ""
 
 #: 404.php:19
-msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
+msgid "The page may have moved, or the link may be wrong. Try a search, or use one of the links below."
 msgstr ""
 
 #: 404.php:33
-#: search.php:16
+#: search.php:18
 #, php-format
 msgid "Search Results for: %s"
 msgstr ""
@@ -59,73 +59,73 @@ msgstr ""
 msgid "Most Used Categories"
 msgstr ""
 
-#: archive.php:27
+#: archive.php:29
 #, php-format
 msgid "Author: %s"
 msgstr ""
 
-#: archive.php:30
+#: archive.php:32
 #, php-format
 msgid "Day: %s"
 msgstr ""
 
-#: archive.php:33
+#: archive.php:35
 #, php-format
 msgid "Month: %s"
 msgstr ""
 
-#: archive.php:33
+#: archive.php:35
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr ""
 
-#: archive.php:36
+#: archive.php:38
 #, php-format
 msgid "Year: %s"
 msgstr ""
 
-#: archive.php:36
+#: archive.php:38
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr ""
 
-#: archive.php:39
+#: archive.php:41
 msgid "Asides"
 msgstr ""
 
-#: archive.php:42
+#: archive.php:44
 msgid "Galleries"
 msgstr ""
 
-#: archive.php:45
+#: archive.php:47
 msgid "Images"
 msgstr ""
 
-#: archive.php:48
+#: archive.php:50
 msgid "Videos"
 msgstr ""
 
-#: archive.php:51
+#: archive.php:53
 msgid "Quotes"
 msgstr ""
 
-#: archive.php:54
+#: archive.php:56
 msgid "Links"
 msgstr ""
 
-#: archive.php:57
+#: archive.php:59
 msgid "Statuses"
 msgstr ""
 
-#: archive.php:60
+#: archive.php:62
 msgid "Audios"
 msgstr ""
 
-#: archive.php:63
+#: archive.php:65
 msgid "Chats"
 msgstr ""
 
-#: archive.php:66
+#: archive.php:68
 #: sidebar.php:21
 msgid "Archives"
 msgstr ""
@@ -157,8 +157,16 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
+#: comments.php:74
+msgid "Your comment may need to be approved before it shows on this page."
+msgstr ""
+
+#: comments.php:76
+msgid "Your comment shows on this page as soon as you submit it."
+msgstr ""
+
 #: content-none.php:13
-msgid "Nothing Found"
+msgid "No results"
 msgstr ""
 
 #: content-none.php:19
@@ -167,25 +175,18 @@ msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
 #: content-none.php:23
-msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgid "Nothing matched your search. Check the spelling, or try fewer or different words."
 msgstr ""
 
 #: content-none.php:28
-msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgid "We can&rsquo;t find what you&rsquo;re looking for. Try a search."
 msgstr ""
 
 #: content-page.php:18
 #: content-single.php:26
-#: content.php:33
+#: content.php:39
 #: templates/home-page.php:26
 msgid "Pages:"
-msgstr ""
-
-#: content-page.php:23
-#: content-single.php:54
-#: content.php:51
-#: templates/home-page.php:33
-msgid "Edit"
 msgstr ""
 
 #: content-single.php:38
@@ -193,19 +194,25 @@ msgstr ""
 msgid "About %s"
 msgstr ""
 
-#: content.php:30
-msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
+#. translators: %s: post title, read only by screen readers.
+#: content.php:33
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> %s</span> <span class=\"meta-nav\" aria-hidden=\"true\">&rarr;</span>"
 msgstr ""
 
-#: content.php:48
+#: content.php:55
+msgid "on"
+msgstr ""
+
+#: content.php:57
 msgid "Leave a comment"
 msgstr ""
 
-#: content.php:48
+#: content.php:58
 msgid "1 Comment"
 msgstr ""
 
-#: content.php:48
+#: content.php:59
 msgid "% Comments"
 msgstr ""
 
@@ -231,6 +238,7 @@ msgid "2 Columns: Sidebar / Content"
 msgstr ""
 
 #: functions.php:115
+#: sidebar.php:11
 msgid "Sidebar"
 msgstr ""
 
@@ -256,6 +264,70 @@ msgstr ""
 
 #: functions.php:169
 msgid "Banner Text"
+msgstr ""
+
+#: inc/accessibility.php:164
+msgid "Accessibility"
+msgstr ""
+
+#: inc/accessibility.php:175
+msgid "Keep AAA contrast"
+msgstr ""
+
+#: inc/accessibility.php:176
+msgid "When on, any color you pick under Colors that is too faint to read easily (less than 7:1 contrast) is not used, and GovPress uses its own color instead."
+msgstr ""
+
+#: inc/accessibility.php:189
+msgid "Show breadcrumbs"
+msgstr ""
+
+#: inc/accessibility.php:190
+msgid "Shows a trail of links above posts, pages, archives and search results, like Home / About / Contact, so visitors can see where they are."
+msgstr ""
+
+#. translators: %s: contrast ratio, like 4.5.
+#: inc/accessibility.php:209
+#, php-format
+msgid "White text on this color has a contrast of %s:1."
+msgstr ""
+
+#. translators: %s: contrast ratio, like 4.5.
+#: inc/accessibility.php:211
+#, php-format
+msgid "This color has a contrast of %s:1 against the page."
+msgstr ""
+
+#: inc/accessibility.php:212
+msgid "Easy reading (WCAG AAA) needs 7:1."
+msgstr ""
+
+#: inc/accessibility.php:213
+msgid "Because \"Keep AAA contrast\" is on, GovPress will use its own color instead."
+msgstr ""
+
+#: inc/accessibility.php:214
+msgid "It is also below the 4.5:1 minimum (WCAG AA)."
+msgstr ""
+
+#: inc/accessibility.php:239
+msgid "Home"
+msgstr ""
+
+#. translators: %s: what the visitor searched for.
+#: inc/accessibility.php:276
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: inc/accessibility.php:314
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/accessibility.php:352
+#: searchform.php:4
+#: sidebar.php:16
+msgid "Search"
 msgstr ""
 
 #: inc/block-patterns.php:35
@@ -355,6 +427,11 @@ msgstr ""
 msgid "Go"
 msgstr ""
 
+#: inc/layout-options.php:59
+msgid "Site banner"
+msgstr ""
+
+#. translators: %s: link to GovPress.
 #: inc/layout-options.php:63
 #, php-format
 msgid "Powered by %s"
@@ -370,10 +447,6 @@ msgstr ""
 
 #: inc/layout-options.php:85
 msgid "Skip to content"
-msgstr ""
-
-#: inc/structured-data.php:206
-msgid "Home"
 msgstr ""
 
 #: inc/template-tags.php:26
@@ -394,22 +467,28 @@ msgstr ""
 
 #: inc/template-tags.php:70
 msgctxt "Previous post link"
-msgid "<span class=\"meta-nav\">&larr;</span> %title"
+msgid "<span class=\"meta-nav\" aria-hidden=\"true\">&larr;</span> <span class=\"screen-reader-text\">Previous post:</span> %title"
 msgstr ""
 
 #: inc/template-tags.php:71
 msgctxt "Next post link"
-msgid "%title <span class=\"meta-nav\">&rarr;</span>"
+msgid "<span class=\"screen-reader-text\">Next post:</span> %title <span class=\"meta-nav\" aria-hidden=\"true\">&rarr;</span>"
+msgstr ""
+
+#. translators: %s: post title, read only by screen readers.
+#: inc/template-tags.php:88
+#, php-format
+msgid "Edit<span class=\"screen-reader-text\"> %s</span>"
 msgstr ""
 
 #. translators: %1$s: post date, linked to the post.
-#: inc/template-tags.php:106
+#: inc/template-tags.php:120
 #, php-format
 msgid "<span class=\"posted-on\">Posted on %1$s</span>"
 msgstr ""
 
 #. translators: %1$s: post date, linked to the post. %2$s: author name, linked to their posts.
-#: inc/template-tags.php:111
+#: inc/template-tags.php:125
 #, php-format
 msgid "<span class=\"posted-on\">Posted on %1$s</span><span class=\"byline\"> by %2$s</span>"
 msgstr ""
@@ -430,14 +509,25 @@ msgstr ""
 msgid "Global Layout"
 msgstr ""
 
-#: searchform.php:4
-#: sidebar.php:16
-msgid "Search"
+#: searchform.php:7
+msgid "Search this site"
 msgstr ""
 
 #: searchform.php:9
 #: searchform.php:10
 msgid "Search for:"
+msgstr ""
+
+#: sidebar-footer.php:26
+msgid "Footer area one"
+msgstr ""
+
+#: sidebar-footer.php:32
+msgid "Footer area two"
+msgstr ""
+
+#: sidebar-footer.php:38
+msgid "Footer area three"
 msgstr ""
 
 #: sidebar.php:28

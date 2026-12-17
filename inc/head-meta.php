@@ -83,10 +83,10 @@ function govpress_meta_theme_color() {
 	$options     = get_option( 'govpress', false );
 	$light_color = ( $options && ! empty( $options['primary_color'] ) )
 		? sanitize_hex_color( $options['primary_color'] )
-		: '#005ea2';
+		: '#1a4480';
 
 	if ( ! $light_color ) {
-		$light_color = '#005ea2';
+		$light_color = '#1a4480';
 	}
 
 	echo '<meta name="theme-color" content="' . esc_attr( $light_color ) . '" media="(prefers-color-scheme: light)">' . "\n";

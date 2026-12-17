@@ -27,7 +27,13 @@
 	</div><!-- .entry-summary -->
 	<?php else : ?>
 	<div class="entry-content">
-		<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'govpress' ) ); ?>
+		<?php
+			the_content( sprintf(
+				/* translators: %s: post title, read only by screen readers. */
+				__( 'Continue reading<span class="screen-reader-text"> %s</span> <span class="meta-nav" aria-hidden="true">&rarr;</span>', 'govpress' ),
+				esc_html( get_the_title() )
+			) );
+		?>
 		<?php
 			wp_link_pages( array(
 				'before' => '<div class="page-links">' . __( 'Pages:', 'govpress' ),
@@ -45,10 +51,17 @@
 		<?php endif; // End if 'post' == get_post_type() ?>
 
 			<?php if ( ! post_password_required() && ( comments_open() || '0' != get_comments_number() ) ) : ?>
-			<li class="comments-link"><?php comments_popup_link( __( 'Leave a comment', 'govpress' ), __( '1 Comment', 'govpress' ), __( '% Comments', 'govpress' ) ); ?></li>
+			<li class="comments-link"><?php
+				$govpress_sr_title = '<span class="screen-reader-text"> ' . esc_html__( 'on', 'govpress' ) . ' ' . str_replace( '%', '&#37;', esc_html( get_the_title() ) ) . '</span>'; // A % in the title would be swapped for the count.
+				comments_popup_link(
+					__( 'Leave a comment', 'govpress' ) . $govpress_sr_title,
+					__( '1 Comment', 'govpress' ) . $govpress_sr_title,
+					__( '% Comments', 'govpress' ) . $govpress_sr_title
+				);
+			?></li>
 			<?php endif; ?>
 
-			<?php edit_post_link( __( 'Edit', 'govpress' ), '<li class="edit-link">', '</li>' ); ?>
+			<?php edit_post_link( govpress_edit_link_text(), '<li class="edit-link">', '</li>' ); ?>
 		</ul>
 	</footer><!-- .entry-meta -->
 

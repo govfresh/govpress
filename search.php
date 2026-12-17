@@ -10,6 +10,8 @@ get_header(); ?>
 	<section id="primary" class="content-area">
 		<div id="main" class="site-main" role="main">
 
+			<?php govpress_breadcrumbs(); ?>
+
 		<?php if ( have_posts() ) : ?>
 
 			<header class="entry-header">

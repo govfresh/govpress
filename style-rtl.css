@@ -5,7 +5,7 @@ Theme URI: https://github.com/govfresh/govpress
 Author: GovFresh
 Author URI: https://govfresh.com
 Description: GovPress is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required. Banner position, menu placement, colors, and an optional icon navigation menu are all configurable from the Customizer, without touching code. All code is peer reviewed and patches are welcome via GitHub: https://github.com/govfresh/govpress. Documentation: https://github.com/govfresh/govpress/wiki. Release notes: https://github.com/govfresh/govpress/releases.
-Version: 1.5.17
+Version: 1.6.0
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -23,6 +23,9 @@ GovPress is based on Underscores http://underscores.me/, (C) 2012-2014 Automatti
 */
 /*
  * Color tokens for dark mode support (prefers-color-scheme).
+ * Every text color below has at least 7:1 contrast (WCAG AAA 1.4.6) on
+ * both --color-surface and --color-page-bg, in both schemes. See the
+ * Accessibility page in the wiki for the full table.
  * --color-primary is the odd one out: rather than adapting the same blue,
  * dark mode replaces the nav/hero/footer-credit bands with a neutral dark
  * background instead, so the site doesn't default to an all-blue dark
@@ -30,29 +33,34 @@ GovPress is based on Underscores http://underscores.me/, (C) 2012-2014 Automatti
  */
 :root {
   --color-text: #1c1d1f;
-  --color-text-muted: #666;
-  --color-link: #005ea2;
-  --color-link-hover: #1a4480;
-  --color-primary: #005ea2;
+  --color-text-muted: #4a4a4a;
+  --color-link: #1a4480;
+  --color-link-hover: #162e51;
+  --color-primary: #1a4480;
   --color-page-bg: #f8f8f8;
   --color-surface: #fff;
   --color-border: #f8f8f8;
   --color-button-neutral-bg: #f1f3f6;
   --color-button-neutral-border: #71767a;
+  /* Edges of form fields: at least 3:1 against what is around them (1.4.11). */
+  --color-input-border: #71767a;
+  /* Focus ring. Areas with a dark background set it to white (see =Focus). */
+  --color-focus: var(--color-link);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --color-text: #f0f0f1;
-    --color-text-muted: #a9aeb1;
-    --color-link: #4da3ff;
-    --color-link-hover: #8ec1ff;
+    --color-text-muted: #c6cace;
+    --color-link: #8ec1ff;
+    --color-link-hover: #b8d8ff;
     --color-primary: #2d2e30;
     --color-page-bg: #1b1b1b;
     --color-surface: #2d2e30;
     --color-border: #3a3b3d;
     --color-button-neutral-bg: #353638;
     --color-button-neutral-border: #a9aeb1;
+    --color-input-border: #a9aeb1;
   }
   /*
    * Overrides inc/customizer.php's light-mode-only inline rule for the
@@ -187,15 +195,6 @@ blockquote, q {
   quotes: "" "";
 }
 
-a:focus {
-  outline: thin dotted;
-}
-
-a:hover,
-a:active {
-  outline: 0;
-}
-
 a img {
   border: 0;
 }
@@ -274,7 +273,7 @@ address {
 }
 
 pre {
-  background: #eee;
+  background: var(--color-page-bg);
   font-family: "Courier 10 Pitch", Courier, monospace;
   font-size: 1.5rem;
   line-height: 1.6;
@@ -289,12 +288,13 @@ code, kbd, tt, var {
 }
 
 abbr, acronym {
-  border-bottom: 1px dotted #666;
+  border-bottom: 1px dotted currentColor;
   cursor: help;
 }
 
 mark, ins {
   background: #fff9c0;
+  color: #1c1d1f;
   text-decoration: none;
 }
 
@@ -372,6 +372,7 @@ input[type=submit] {
   border-radius: 3px;
   display: inline-block;
   padding: 0.7rem 2rem 0.9rem;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
   background-color: var(--color-primary);
   box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
   color: #fff;
@@ -386,13 +387,47 @@ input[type=submit]:active {
   box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
 }
 
-button:focus,
-input[type=button]:focus,
-input[type=reset]:focus,
-input[type=submit]:focus {
-  /* Outline only: no size or padding change, so focus never moves the layout. */
-  outline: 3px solid var(--color-link);
+/*
+ * Dark mode buttons share the surface color, so give them a visible edge
+ * (1.4.11 non-text contrast).
+ */
+@media (prefers-color-scheme: dark) {
+  button,
+  .button,
+  input[type=button],
+  input[type=reset],
+  input[type=submit] {
+    border-width: 1px;
+    border-color: var(--color-input-border);
+  }
+}
+
+/* =Focus
+ * One focus ring for everything that can take keyboard focus: 3px solid,
+ * 2px away from the element, in --color-focus (2.4.7, 2.4.11, 2.4.13).
+ * Outline only: no size or padding change, so focus never moves the layout.
+ */
+a:focus-visible,
+button:focus-visible,
+input[type=button]:focus-visible,
+input[type=reset]:focus-visible,
+input[type=submit]:focus-visible,
+input[type=checkbox]:focus-visible,
+input[type=radio]:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* Areas with a dark background get a white ring, so it stands out there too. */
+#site-navigation,
+#hero-widgets,
+.site-banner,
+#secondary .widget-title,
+#home-page-featured .widget-title {
+  --color-focus: #fff;
 }
 
 input[type=checkbox],
@@ -418,12 +453,13 @@ textarea {
   -webkit-appearance: none;
   background-color: var(--color-surface);
   font-family: inherit;
-  border: none;
-  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.025), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-input-border);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.2);
   color: var(--color-text);
   display: block;
   font-size: 1.5rem;
   margin: 0 0 1em 0;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
   padding: 0.8rem;
   width: 100%;
   border-radius: 3px;
@@ -437,9 +473,34 @@ input[type=search]:focus,
 input[type=url]:focus,
 textarea:focus {
   background-color: var(--color-surface);
-  outline: 3px solid var(--color-link);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
-  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Checkboxes and radios: bigger box, and the label around them is a 44px target. */
+input[type=checkbox],
+input[type=radio] {
+  width: 2.4rem;
+  height: 2.4rem;
+  vertical-align: middle;
+}
+
+.comment-form-cookies-consent {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+}
+
+.comment-form-cookies-consent label {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
 }
 
 input[type=search]::-webkit-search-decoration {
@@ -470,8 +531,6 @@ a:active {
 
 a:focus {
   color: var(--color-link-hover);
-  outline: 3px solid var(--color-link);
-  outline-offset: 2px;
 }
 
 /* Alignment */
@@ -506,7 +565,7 @@ a:focus {
   border-radius: 3px;
   box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
   clip: auto !important;
-  color: #21759b;
+  color: #1a4480;
   display: block;
   font-size: 1.4rem;
   font-weight: 700;
@@ -561,7 +620,13 @@ body {
 
 a {
   text-decoration: none;
-  transition: color 0.2s ease-in-out;
+}
+
+/* Motion only for people who haven't asked for less (2.3.3). */
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition: color 0.2s ease-in-out;
+  }
 }
 
 a:hover {
@@ -642,11 +707,23 @@ a:hover {
 .main-navigation a {
   color: #fff;
   text-decoration: none;
-  display: block;
+  display: flex;
+  align-items: center;
 }
 
 .main-navigation a:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Current page: shown by more than color (2.4.8, 1.4.1). */
+.main-navigation .current-menu-item > a,
+.main-navigation .current_page_item > a,
+.main-navigation a[aria-current=page] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
 }
 
 .main-navigation {
@@ -670,6 +747,7 @@ a:hover {
 
 .main-navigation a {
   padding: 0.7rem 0;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
 }
 
 .menu-toggle {
@@ -761,6 +839,10 @@ a:hover {
   text-align: center;
 }
 
+.custom-logo-link {
+  display: inline-block;
+}
+
 .custom-logo {
   max-width: 100%;
   max-height: 12.5rem;
@@ -809,6 +891,28 @@ a:hover {
   margin-bottom: 1em;
 }
 
+/*
+ * Easier reading (1.4.8): lines no longer than about 80 characters, paragraph
+ * spacing at least 1.5 times the line spacing, and no justified text.
+ */
+.entry-content > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6),
+.entry-summary > p,
+.comment-content > p,
+.page-content > p {
+  /* 60ch keeps lines under 80 characters in Public Sans. */
+  max-width: 60ch;
+}
+
+.entry-content p,
+.entry-summary p,
+.page-content p {
+  margin-bottom: 2em;
+}
+
+.has-text-align-justify {
+  text-align: start !important;
+}
+
 /* Links inside text need an underline, not only color (1.4.1). */
 .entry-content a,
 .entry-summary a,
@@ -834,6 +938,11 @@ a:hover {
   font-size: 1.8rem;
 }
 
+.entry-title a {
+  display: inline-block;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
+}
+
 .entry-title a:hover {
   color: var(--color-text);
   text-decoration: none;
@@ -847,6 +956,7 @@ a:hover {
 
 .entry-meta a {
   color: var(--color-text-muted);
+  text-decoration: underline;
 }
 
 .entry-header .entry-meta {
@@ -894,7 +1004,7 @@ a:hover {
 
 footer.entry-meta {
   padding-bottom: 0.75em;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
 }
 
 footer.entry-meta ul {
@@ -908,11 +1018,18 @@ footer.entry-meta li {
 }
 
 footer.entry-meta a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
   background: var(--color-page-bg);
   border-radius: 5px;
   color: var(--color-text-muted);
   padding: 0.5em 0.75em;
+  text-decoration: none;
+}
+
+footer.entry-meta a:hover {
+  text-decoration: underline;
 }
 
 .page-links {
@@ -956,7 +1073,7 @@ footer.entry-meta a {
   width: 5.4rem;
   margin-right: -5.4rem;
   float: right;
-  height: 3.8rem;
+  height: 4.4rem; /* 44px target (2.5.5) */
 }
 
 .search-form .search-submit,
@@ -1067,7 +1184,20 @@ object {
 
 .paging-navigation, .post-navigation {
   font-size: 1.5rem;
-  fonts-size: 1.5rem;
+}
+
+.nav-links a,
+.comment-navigation a,
+.reply a,
+.comment-metadata a,
+.comment-edit-link,
+.widget li > a,
+.page-links a,
+.wp-pagenavi a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
+  min-width: 4.4rem;
 }
 
 /* =Comments
@@ -1122,7 +1252,7 @@ object {
 }
 
 .bypostauthor {
-  background: #f8f8f8;
+  background: var(--color-page-bg);
   padding: 0.5em;
 }
 
@@ -1239,7 +1369,8 @@ object {
   border-radius: 10px;
   /*
    * A dark layer, not a light one, so white text keeps its contrast:
-   * on the default #005ea2 it is 9.02:1 (a 30% white layer gave 3.54:1).
+   * on the default #1a4480 it is 11.99:1 (a 30% white layer on the old
+   * #005ea2 gave 3.54:1).
    */
   background: rgba(0, 0, 0, 0.2);
   padding: 1.75em 1.5em;
@@ -1364,6 +1495,42 @@ object {
   border-radius: 4px;
 }
 
+/* Built-in breadcrumbs (Customizer > Accessibility), 2.4.8 */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb li + li:before {
+  /* The slash is decoration only: the empty alt text keeps screen readers from reading it. */
+  content: "/";
+  content: "/" / "";
+  color: var(--color-text-muted);
+  margin: 0 0.6rem;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem; /* 44px target (2.5.5) */
+  min-width: 4.4rem;
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current=page] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
 /* Plugin : WP PageNavi */
 .wp-pagenavi {
   font-weight: 600;
@@ -1472,8 +1639,9 @@ object {
     background: var(--color-page-bg);
   }
   .main-navigation ul ul {
-    background-color: #f8f8f8;
-    border: 1px solid #ccc;
+    --color-focus: var(--color-link);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-button-neutral-border);
     border-top: none;
     float: right;
     margin: 0 -1px 0 0;
@@ -1482,7 +1650,6 @@ object {
     right: -999em;
     z-index: 99999;
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
   }
   .main-navigation li li {
     border: 0;
@@ -1495,7 +1662,7 @@ object {
     top: 0;
   }
   .main-navigation ul ul a {
-    color: #555;
+    color: var(--color-text);
     padding: 1.6rem 1.2rem;
     white-space: normal;
     width: 19rem;
@@ -1503,15 +1670,15 @@ object {
   .main-navigation ul ul a:hover,
   .main-navigation ul ul li.focus > a,
   .main-navigation ul ul li:hover {
-    color: #555;
-    background-color: #fefefe;
+    color: var(--color-text);
+    background-color: var(--color-page-bg);
   }
   .main-navigation ul ul li.menu-item-has-children:hover > a,
   .main-navigation ul ul li.menu-item-has-children.focus > a,
   .main-navigation ul ul li.page_item_has_children:hover > a,
   .main-navigation ul ul li.page_item_has_children.focus > a {
-    color: #555;
-    background-color: #fefefe;
+    color: var(--color-text);
+    background-color: var(--color-page-bg);
   }
   .main-navigation ul li:hover > ul,
   .main-navigation ul li.focus > ul {
@@ -1522,6 +1689,13 @@ object {
   .main-navigation ul ul li.focus > ul {
     right: 100%;
   }
+}
+@media screen and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .main-navigation ul ul {
+    transition: opacity 0.3s ease-in-out;
+  }
+}
+@media screen and (min-width: 1100px) {
   .main-navigation .menu-item-has-children > a,
   .main-navigation .page_item_has_children > a {
     padding-left: 2.6rem;

@@ -12,11 +12,11 @@ get_header(); ?>
 
 			<section class="error-404 not-found">
 				<header class="entry-header">
-					<h1 class="entry-title"><?php _e( 'That page can&rsquo;t be found.', 'govpress' ); ?></h1>
+					<h1 class="entry-title"><?php _e( 'We can&rsquo;t find that page', 'govpress' ); ?></h1>
 				</header><!-- .entry-header -->
 
 				<div class="page-content">
-					<p><?php _e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'govpress' ); ?></p>
+					<p><?php _e( 'The page may have moved, or the link may be wrong. Try a search, or use one of the links below.', 'govpress' ); ?></p>
 
 					<?php get_search_form(); ?>
 
@@ -30,7 +30,7 @@ get_header(); ?>
 				 	if ( $search->have_posts() ) : ?>
 				 		<div class="widget search_results_404">
 				 			<h2 class="widgettitle">
-				 				<?php printf( __( 'Search Results for: %s', 'govpress' ), '<span>' . $wp_query->query_vars['name'] . '</span>' ); ?>
+				 				<?php printf( __( 'Search Results for: %s', 'govpress' ), '<span>' . esc_html( $wp_query->query_vars['name'] ) . '</span>' ); ?>
 				 			</h2>
 				 			<ul>
 						 		<?php while ( $search ->have_posts() ) : $search ->the_post(); ?>

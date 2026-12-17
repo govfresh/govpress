@@ -67,14 +67,28 @@ function govpress_post_nav() {
 		<h2 id="post-navigation-heading" class="screen-reader-text"><?php _e( 'Post navigation', 'govpress' ); ?></h2>
 		<div class="nav-links">
 			<?php
-				previous_post_link( '<div class="nav-previous">%link</div>', _x( '<span class="meta-nav">&larr;</span> %title', 'Previous post link', 'govpress' ) );
-				next_post_link(     '<div class="nav-next">%link</div>',     _x( '%title <span class="meta-nav">&rarr;</span>', 'Next post link',     'govpress' ) );
+				previous_post_link( '<div class="nav-previous">%link</div>', _x( '<span class="meta-nav" aria-hidden="true">&larr;</span> <span class="screen-reader-text">Previous post:</span> %title', 'Previous post link', 'govpress' ) );
+				next_post_link(     '<div class="nav-next">%link</div>',     _x( '<span class="screen-reader-text">Next post:</span> %title <span class="meta-nav" aria-hidden="true">&rarr;</span>', 'Next post link',     'govpress' ) );
 			?>
 		</div><!-- .nav-links -->
 	</nav><!-- .navigation -->
 	<?php
 }
 endif;
+
+/**
+ * Text for "Edit" links, with the post title for screen readers, so the
+ * link makes sense on its own (2.4.9).
+ *
+ * @return string
+ */
+function govpress_edit_link_text() {
+	return sprintf(
+		/* translators: %s: post title, read only by screen readers. */
+		__( 'Edit<span class="screen-reader-text"> %s</span>', 'govpress' ),
+		esc_html( get_the_title() )
+	);
+}
 
 if ( ! function_exists( 'govpress_posted_on' ) ) :
 /**

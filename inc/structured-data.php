@@ -197,33 +197,21 @@ function govpress_structured_data_breadcrumbs() {
 		return null;
 	}
 
+	// Same trail as the on-page breadcrumbs (inc/accessibility.php).
 	$items    = array();
 	$position = 1;
 
-	$items[] = array(
-		'@type'    => 'ListItem',
-		'position' => $position++,
-		'name'     => __( 'Home', 'govpress' ),
-		'item'     => home_url( '/' ),
-	);
-
-	if ( is_singular( 'post' ) ) {
-		$categories = get_the_category();
-		if ( ! empty( $categories ) ) {
-			$items[] = array(
-				'@type'    => 'ListItem',
-				'position' => $position++,
-				'name'     => $categories[0]->name,
-				'item'     => get_category_link( $categories[0] ),
-			);
+	foreach ( govpress_breadcrumb_items() as $crumb ) {
+		$item = array(
+			'@type'    => 'ListItem',
+			'position' => $position++,
+			'name'     => $crumb['name'],
+		);
+		if ( ! empty( $crumb['url'] ) ) {
+			$item['item'] = $crumb['url'];
 		}
+		$items[] = $item;
 	}
-
-	$items[] = array(
-		'@type'    => 'ListItem',
-		'position' => $position++,
-		'name'     => get_the_title(),
-	);
 
 	return array(
 		'@type'           => 'BreadcrumbList',

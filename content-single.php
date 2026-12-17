@@ -51,7 +51,7 @@
 				}
 			?>
 			<?php echo get_the_tag_list('<li class="tag-link">','</li><li>','</li>'); ?>
-			<?php edit_post_link( __( 'Edit', 'govpress' ), '<li class="edit-link">', '</li>' ); ?>
+			<?php edit_post_link( govpress_edit_link_text(), '<li class="edit-link">', '</li>' ); ?>
 		</ul>
 	</footer><!-- .entry-meta -->
 </article><!-- #post-# -->

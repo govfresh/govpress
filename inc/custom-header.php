@@ -11,7 +11,7 @@
 function govpress_custom_header_setup() {
 	add_theme_support( 'custom-header', apply_filters( 'govpress_custom_header_args', array(
 		'default-image'          => '',
-		'default-text-color'     => '005ea2',
+		'default-text-color'     => '1a4480',
 		'width'                  => 1160,
 		'height'                 => 250,
 		'flex-width'             => true,
@@ -50,7 +50,12 @@ function govpress_header_style() {
 	$header_text_color = get_header_textcolor();
 
 	// If default option is set for text, let's bail.
-	if ( '005ea2' === $header_text_color ) {
+	if ( '1a4480' === $header_text_color ) {
+		return;
+	}
+
+	// With "Keep AAA contrast" on, skip a title color that is too faint.
+	if ( 'blank' !== $header_text_color && govpress_aaa_contrast() && ! govpress_meets_aaa( '#' . $header_text_color, govpress_light_backgrounds() ) ) {
 		return;
 	}
 
@@ -85,8 +90,11 @@ function govpress_header_style() {
 		// If the user has set a custom color for the text use that
 		else :
 	?>
-		.site-title a {
-			color: #<?php echo sanitize_hex_color_no_hash( $header_text_color ); ?>;
+		/* Light mode only: dark mode keeps the theme's own readable link color. */
+		@media (prefers-color-scheme: light) {
+			.site-title a {
+				color: #<?php echo sanitize_hex_color_no_hash( $header_text_color ); ?>;
+			}
 		}
 	<?php endif; ?>
 	</style>
