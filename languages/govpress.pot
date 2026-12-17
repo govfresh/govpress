@@ -1,30 +1,57 @@
-# <!=Copyright (C) 2026 GovFresh
-# This file is distributed under the GNU General Public License v2 or later.=!>
+# Copyright (C) 2026 GovFresh
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: GovPress 1.5.9\n"
-"Report-Msgid-Bugs-To: "
-"https://wordpress.org/support/theme/govpress-theme-dev\n"
-"POT-Creation-Date: 2026-08-06 00:23:52+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: GovPress 1.5.17\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/govpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Generator: grunt-wp-i18n 1.0.4\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T03:54:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: govpress\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/block-patterns.php:16
+#: inc/block-patterns.php:29
+msgid "GovPress"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/govfresh/govpress"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "GovPress is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required. Banner position, menu placement, colors, and an optional icon navigation menu are all configurable from the Customizer, without touching code. All code is peer reviewed and patches are welcome via GitHub: https://github.com/govfresh/govpress. Documentation: https://github.com/govfresh/govpress/wiki. Release notes: https://github.com/govfresh/govpress/releases."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "GovFresh"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://govfresh.com"
+msgstr ""
 
 #: 404.php:15
 msgid "That page can&rsquo;t be found."
 msgstr ""
 
 #: 404.php:19
-msgid ""
-"It looks like nothing was found at this location. Maybe try one of the "
-"links below or a search?"
+msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
 msgstr ""
 
-#: 404.php:33 search.php:16
+#: 404.php:33
+#: search.php:16
+#, php-format
 msgid "Search Results for: %s"
 msgstr ""
 
@@ -33,19 +60,33 @@ msgid "Most Used Categories"
 msgstr ""
 
 #: archive.php:27
+#, php-format
 msgid "Author: %s"
 msgstr ""
 
 #: archive.php:30
+#, php-format
 msgid "Day: %s"
 msgstr ""
 
 #: archive.php:33
+#, php-format
 msgid "Month: %s"
 msgstr ""
 
+#: archive.php:33
+msgctxt "monthly archives date format"
+msgid "F Y"
+msgstr ""
+
 #: archive.php:36
+#, php-format
 msgid "Year: %s"
+msgstr ""
+
+#: archive.php:36
+msgctxt "yearly archives date format"
+msgid "Y"
 msgstr ""
 
 #: archive.php:39
@@ -84,19 +125,31 @@ msgstr ""
 msgid "Chats"
 msgstr ""
 
-#: archive.php:66 sidebar.php:21
+#: archive.php:66
+#: sidebar.php:21
 msgid "Archives"
 msgstr ""
 
-#: comments.php:37 comments.php:56
+#: comments.php:30
+#, php-format
+msgctxt "comments title"
+msgid "One thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:37
+#: comments.php:56
 msgid "Comment navigation"
 msgstr ""
 
-#: comments.php:38 comments.php:57
+#: comments.php:38
+#: comments.php:57
 msgid "&larr; Older Comments"
 msgstr ""
 
-#: comments.php:39 comments.php:58
+#: comments.php:39
+#: comments.php:58
 msgid "Newer Comments &rarr;"
 msgstr ""
 
@@ -109,32 +162,34 @@ msgid "Nothing Found"
 msgstr ""
 
 #: content-none.php:19
+#, php-format
 msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
 #: content-none.php:23
-msgid ""
-"Sorry, but nothing matched your search terms. Please try again with some "
-"different keywords."
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
 #: content-none.php:28
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
-#: content-page.php:18 content-single.php:26 content.php:33
+#: content-page.php:18
+#: content-single.php:26
+#: content.php:33
 #: templates/home-page.php:26
 msgid "Pages:"
 msgstr ""
 
-#: content-page.php:23 content-single.php:54 content.php:51
+#: content-page.php:23
+#: content-single.php:54
+#: content.php:51
 #: templates/home-page.php:33
 msgid "Edit"
 msgstr ""
 
 #: content-single.php:38
+#, php-format
 msgid "About %s"
 msgstr ""
 
@@ -158,7 +213,8 @@ msgstr ""
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:59 templates/above-home-page.php:29
+#: functions.php:59
+#: templates/above-home-page.php:29
 msgid "Icon Menu"
 msgstr ""
 
@@ -202,18 +258,12 @@ msgstr ""
 msgid "Banner Text"
 msgstr ""
 
-#. Theme Name of the plugin/theme
-msgid "GovPress"
-msgstr ""
-
 #: inc/block-patterns.php:35
 msgid "Call to Action"
 msgstr ""
 
 #: inc/block-patterns.php:36
-msgid ""
-"A centered heading, paragraph, and button, useful for prompting visitors to "
-"take action."
+msgid "A centered heading, paragraph, and button, useful for prompting visitors to take action."
 msgstr ""
 
 #: inc/block-patterns.php:41
@@ -237,9 +287,7 @@ msgid "Site Banner Position"
 msgstr ""
 
 #: inc/customizer.php:28
-msgid ""
-"The site banner shows your \"Banner Text\" widget content (e.g. an official "
-"government website notice), or \"Powered by GovPress\" if none is set."
+msgid "The site banner shows your \"Banner Text\" widget content (e.g. an official government website notice), or \"Powered by GovPress\" if none is set."
 msgstr ""
 
 #: inc/customizer.php:33
@@ -267,10 +315,7 @@ msgid "Primary Menu Position"
 msgstr ""
 
 #: inc/customizer.php:63
-msgid ""
-"Position of the primary menu relative to the logo, site title, and tagline. "
-"If the Site Banner is also set to the top of the page, the menu renders "
-"just below it."
+msgid "Position of the primary menu relative to the logo, site title, and tagline. If the Site Banner is also set to the top of the page, the menu renders just below it."
 msgstr ""
 
 #: inc/customizer.php:68
@@ -286,9 +331,7 @@ msgid "Dark Mode Logo"
 msgstr ""
 
 #: inc/customizer.php:80
-msgid ""
-"Optional. Shown instead of the main logo when a visitor's device is set to "
-"dark mode. If left blank, the main logo is used in both modes."
+msgid "Optional. Shown instead of the main logo when a visitor's device is set to dark mode. If left blank, the main logo is used in both modes."
 msgstr ""
 
 #: inc/customizer.php:93
@@ -307,11 +350,13 @@ msgstr ""
 msgid "Primary Link Hover"
 msgstr ""
 
-#: inc/extras.php:113 searchform.php:12
+#: inc/extras.php:113
+#: searchform.php:12
 msgid "Go"
 msgstr ""
 
 #: inc/layout-options.php:63
+#, php-format
 msgid "Powered by %s"
 msgstr ""
 
@@ -347,76 +392,6 @@ msgstr ""
 msgid "Post navigation"
 msgstr ""
 
-#: inc/template-tags.php:96
-msgid ""
-"<span class=\"posted-on\">Posted on %1$s</span><span class=\"byline\"> by "
-"%2$s</span>"
-msgstr ""
-
-#: inc/theme-layouts.php:458 inc/theme-layouts.php:565
-#: inc/theme-layouts.php:650
-msgid "Layout"
-msgstr ""
-
-#: inc/theme-layouts.php:683
-msgid "Global Layout"
-msgstr ""
-
-#: searchform.php:4 sidebar.php:16
-msgid "Search"
-msgstr ""
-
-#: searchform.php:9 searchform.php:10
-msgid "Search for:"
-msgstr ""
-
-#: sidebar.php:28
-msgid "Meta"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://github.com/govfresh/govpress"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"GovPress is a free WordPress theme designed for government use. Features "
-"include customized homepage, color customizations options, custom headers, "
-"multiple widget areas, and an optional icon navigation menu. Extensive "
-"documentation and recommended plugins can be found at "
-"https://github.com/govfresh/govpress. All code is peer reviewed and patches "
-"are welcome via GitHub."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "GovFresh"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Full Page"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Home Page"
-msgstr ""
-
-#: archive.php:33
-msgctxt "monthly archives date format"
-msgid "F Y"
-msgstr ""
-
-#: archive.php:36
-msgctxt "yearly archives date format"
-msgid "Y"
-msgstr ""
-
-#: comments.php:30
-msgctxt "comments title"
-msgid "One thought on &ldquo;%2$s&rdquo;"
-msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
-msgstr[0] ""
-msgstr[1] ""
-
 #: inc/template-tags.php:70
 msgctxt "Previous post link"
 msgid "<span class=\"meta-nav\">&larr;</span> %title"
@@ -427,8 +402,45 @@ msgctxt "Next post link"
 msgid "%title <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: inc/theme-layouts.php:363
+#: inc/template-tags.php:96
+#, php-format
+msgid "<span class=\"posted-on\">Posted on %1$s</span><span class=\"byline\"> by %2$s</span>"
+msgstr ""
+
 #. Translators: Default theme layout option.
+#: inc/theme-layouts.php:363
 msgctxt "theme layout"
 msgid "Default"
+msgstr ""
+
+#: inc/theme-layouts.php:458
+#: inc/theme-layouts.php:565
+#: inc/theme-layouts.php:650
+msgid "Layout"
+msgstr ""
+
+#: inc/theme-layouts.php:683
+msgid "Global Layout"
+msgstr ""
+
+#: searchform.php:4
+#: sidebar.php:16
+msgid "Search"
+msgstr ""
+
+#: searchform.php:9
+#: searchform.php:10
+msgid "Search for:"
+msgstr ""
+
+#: sidebar.php:28
+msgid "Meta"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full Page"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Home Page"
 msgstr ""

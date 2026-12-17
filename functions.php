@@ -186,12 +186,16 @@ function govpress_scripts() {
 	// Use style-rtl.css for RTL layouts
 	wp_style_add_data( 'govpress-style', 'rtl', 'replace' );
 
+	// Plain JavaScript, no jQuery. Older WordPress ignores 'strategy' and loads it in the footer.
 	wp_enqueue_script(
 		'govpress-theme',
-		get_template_directory_uri() . '/js/combined-min.js',
-		array( 'jquery' ),
+		get_template_directory_uri() . '/js/navigation.js',
+		array(),
 		GOVPRESS_VERSION,
-		true
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {

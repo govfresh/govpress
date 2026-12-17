@@ -76,13 +76,15 @@ Displays a page without a sidebar.
 
 ### Development
 
-Requires [Node.js](https://nodejs.org/) and [Grunt](https://gruntjs.com/).
+No build step for everyday work. Edit `style.css` and `js/navigation.js` directly.
+
+For a release, you need [Node.js](https://nodejs.org/) and [WP-CLI](https://wp-cli.org/):
 
 ```
-npm install
-npx grunt         # compile scss/style.scss to style.css
-npm run watch     # recompile scss on file changes (no autoprefixer; run npx grunt before committing)
-npx grunt release # compile, concat/minify JS, generate .pot and style-rtl.css
+npm install         # installs cssjanus, the only dev dependency
+npm run rtl         # make style-rtl.css from style.css
+npm run pot         # make languages/govpress.pot (uses WP-CLI)
+npm run release     # both
 ```
 
 ### Credits
