@@ -5,7 +5,7 @@ Theme URI: https://github.com/govfresh/govpress
 Author: GovFresh
 Author URI: https://govfresh.com
 Description: GovPress is a free WordPress theme for government websites. It helps cities, counties, states, schools and public agencies build sites that everyone can use. GovPress meets WCAG 2.2 AA. That covers the accessibility rules in Section 508 and the ADA, and goes a step further. It also meets the stricter AAA rules that a theme can control. Text has strong contrast, and buttons are big and easy to tap. We test each release with screen readers and other tools, in light and dark mode. Your own pages still need care, and the guide shows you how. Dark mode turns on by itself when a visitor's phone or computer is set to dark. Form fields, checkboxes and drop-down lists switch too, so nothing stays bright white. You can add a second logo just for dark mode. You can pick your colors, logo, menus and layout. You can add a top banner, like a notice that this is an official government site. You do it all in the Customizer. You don't need to write code. GovPress loads fast and works well on phones. It keeps its fonts on your own server, so it does not send visitor data to outside font services. It works in many languages, including ones that read right to left. It is open source. GovFresh has made it free for government websites since 2014. Guide: https://github.com/govfresh/govpress/wiki. What's new: https://github.com/govfresh/govpress/releases. Help improve it: https://github.com/govfresh/govpress.
-Version: 2.1
+Version: 2.1.1
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -1857,4 +1857,24 @@ object {
   border-left: 4px solid var(--color-link);
   font-style: italic;
   padding-left: 1.5em;
+}
+
+/*
+ * A block with its own background color but no text color (a quote,
+ * preformatted text or group with "White" or a light gray picked in the
+ * editor) keeps its light-mode text and link colors in dark mode. The
+ * author picked that background while seeing dark text on it, so dark
+ * mode shows the same thing instead of white text on a white box.
+ * Buttons are left out: WordPress gives them their own text color.
+ */
+@media (prefers-color-scheme: dark) {
+  .has-background:not(.has-text-color, .wp-block-button__link) {
+    color-scheme: light;
+    --color-text: #1c1d1f;
+    --color-text-muted: #4a4a4a;
+    --color-link: #1a4480;
+    --color-link-hover: #162e51;
+    --color-focus: #1a4480;
+    color: var(--color-text);
+  }
 }
