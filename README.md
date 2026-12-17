@@ -33,6 +33,7 @@
 * Configurable banner position, menu placement and colors via the Customizer
 * Optional icon navigation menu for the homepage
 * Self-hosted fonts (Public Sans, Font Awesome) — no external font requests
+* Lightweight — no jQuery on the front end, just one small script for the menu
 * Mobile-friendly and adapts to all devices (PC, laptop, tablet, smartphone)
 * No vendor lock-in so you can easily move your data at any time
 
