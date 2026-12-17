@@ -48,7 +48,7 @@ Kept: `grunt-wp-i18n` (makes the .pot file, source of cross-spawn), `grunt-contr
 5. Check the result:
    - `npm ls websocket-driver source-map-js cross-spawn js-yaml brace-expansion --all` shows only fixed versions.
    - `npm audit` no longer lists any of the six.
-6. Same lockfile: `npm audit` also flags qs, semver, nanoid and glob (14 moderate, 1 high). Bump the ones that have an in-range fix with the same override approach. Skip glob: audit's only "fix" is downgrading grunt-contrib-watch to 0.4.4, which is worse. Note it in the pull request instead.
+6. Same lockfile: `npm audit` also flags qs, semver, nanoid and glob. Bump each with the same override approach. Dependabot can't fix glob because grunt pins `~7.1.6` and no fixed 7.x exists, so override glob to `^15.0.5`. Grunt and node-wp-i18n only call `glob.sync`, which glob 15 still has. Confirm `npx grunt release` builds the same files with glob 7 and glob 15.
 7. Test the build:
    - `npx grunt` (sass + postcss). `git diff style.css style.css.map` should show no real change.
    - `npx grunt release`. `git diff` on `style-rtl.css`, the built JS and `languages/*.pot` should show no real change (the .pot date line may change; revert it).
