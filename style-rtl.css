@@ -1,10 +1,11 @@
+@charset "UTF-8";
 /*
 Theme Name: GovPress
 Theme URI: https://github.com/govfresh/govpress
 Author: GovFresh
-Author URI: https://github.com/govfresh/govpress
-Description: GovPress is a free WordPress theme designed for government use. Features include customized homepage, color customizations options, custom headers, multiple widget areas, and an optional icon navigation menu. Extensive documentation and recommended plugins can be found at https://github.com/govfresh/govpress. All code is peer reviewed and patches are welcome via GitHub.
-Version: 1.5.10
+Author URI: https://govfresh.com
+Description: GovPress is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required. Banner position, menu placement, colors, and an optional icon navigation menu are all configurable from the Customizer, without touching code. All code is peer reviewed and patches are welcome via GitHub: https://github.com/govfresh/govpress. Documentation: https://github.com/govfresh/govpress/wiki. Release notes: https://github.com/govfresh/govpress/releases.
+Version: 1.5.17
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -20,8 +21,6 @@ Use it to make something cool, have fun, and share what you've learned with othe
 GovPress WordPress Theme, Copyright 2014-2026 GovFresh
 GovPress is based on Underscores http://underscores.me/, (C) 2012-2014 Automattic, Inc.
 */
-/* =Global Variables
------------------------------------------------ */
 /*
  * Color tokens for dark mode support (prefers-color-scheme).
  * --color-primary is the odd one out: rather than adapting the same blue,
@@ -140,13 +139,11 @@ html {
   font-size: 62.5%; /* Corrects text resizing oddly in IE6/7 when body font-size is set using em units http://clagnut.com/blog/348/#c790 */
   overflow-y: scroll; /* Keeps page centered in all browsers regardless of content height */
   -webkit-text-size-adjust: 100%; /* Prevents iOS text size adjust after orientation change, without disabling user zoom */
-  -ms-text-size-adjust: 100%; /* www.456bereastreet.com/archive/201012/controlling_text_size_in_safari_for_ios_without_disabling_user_zoom/ */
 }
 
 *,
 *:before,
 *:after { /* apply a natural box layout model to all elements; see http://www.paulirish.com/2012/box-sizing-border-box-ftw/ */
-  -webkit-box-sizing: border-box; /* Not needed for modern webkit but still used by Blackberry Browser 7.0; see http://caniuse.com/#search=box-sizing */ /* Still needed for Firefox 28; see http://caniuse.com/#search=box-sizing */
   box-sizing: border-box;
 }
 
@@ -376,8 +373,7 @@ input[type=submit] {
   display: inline-block;
   padding: 0.7rem 2rem 0.9rem;
   background-color: var(--color-primary);
-  -webkit-box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
-          box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
   color: #fff;
   font-size: 1.5rem;
 }
@@ -386,8 +382,7 @@ button:active,
 input[type=button]:active,
 input[type=reset]:active,
 input[type=submit]:active {
-  -webkit-box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
-          box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
   padding: 0.8rem 2rem;
 }
 
@@ -395,8 +390,7 @@ button:focus,
 input[type=button]:focus,
 input[type=reset]:focus,
 input[type=submit]:focus {
-  -webkit-box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
-          box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 2px rgba(0, 0, 0, 0.15);
   padding: 0.8rem 2rem;
   outline: 3px solid var(--color-link);
   outline-offset: 2px;
@@ -426,8 +420,7 @@ textarea {
   background-color: var(--color-surface);
   font-family: inherit;
   border: none;
-  -webkit-box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.025), inset 0 1px 1px rgba(0, 0, 0, 0.2);
-          box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.025), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.025), inset 0 1px 1px rgba(0, 0, 0, 0.2);
   color: var(--color-text);
   display: block;
   font-size: 1.5rem;
@@ -447,8 +440,7 @@ textarea:focus {
   background-color: var(--color-surface);
   outline: 3px solid var(--color-link);
   outline-offset: 2px;
-  -webkit-box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.2);
-          box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.2);
 }
 
 input[type=search]::-webkit-search-decoration {
@@ -513,8 +505,7 @@ a:focus {
 .screen-reader-text:focus {
   background-color: #f1f1f1;
   border-radius: 3px;
-  -webkit-box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
-          box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
   clip: auto !important;
   color: #21759b;
   display: block;
@@ -571,7 +562,6 @@ body {
 
 a {
   text-decoration: none;
-  -webkit-transition: color 0.2s ease-in-out;
   transition: color 0.2s ease-in-out;
 }
 
@@ -582,13 +572,8 @@ a:hover {
 /* =Layout
 ----------------------------------------------- */
 #page {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
+  flex-direction: column;
   min-height: 100vh;
 }
 
@@ -602,18 +587,13 @@ a:hover {
   }
 }
 #page > .col-width {
-  -webkit-box-flex: 1;
-      -ms-flex: 1 0 auto;
-          flex: 1 0 auto;
-  -ms-flex-item-align: center;
-      align-self: center;
+  flex: 1 0 auto;
+  align-self: center;
   width: 100%;
 }
 
 .content-area {
-  -webkit-box-flex: 1;
-      -ms-flex: 1 1 0px;
-          flex: 1 1 0;
+  flex: 1 1 0;
   min-width: 0;
 }
 
@@ -624,9 +604,7 @@ a:hover {
 }
 
 #secondary {
-  -webkit-box-flex: 0;
-      -ms-flex: 0 0 25%;
-          flex: 0 0 25%;
+  flex: 0 0 25%;
   min-width: 0;
 }
 
@@ -696,20 +674,14 @@ a:hover {
 }
 
 .menu-toggle {
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  align-items: center;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 3px;
   color: #fff;
   cursor: pointer;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  justify-content: center;
   margin: 0;
   min-width: 4.4rem;
   min-height: 4.4rem;
@@ -732,14 +704,9 @@ a:hover {
 }
 
 .menu-icon-container ul {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5em 1em;
   text-align: center;
   list-style: none;
@@ -747,9 +714,7 @@ a:hover {
 }
 
 .menu-icon-container li {
-  -webkit-box-flex: 0;
-      -ms-flex: 0 1 16rem;
-          flex: 0 1 16rem;
+  flex: 0 1 16rem;
   padding: 1em 0;
 }
 
@@ -768,16 +733,9 @@ a:hover {
  * font explicitly on :before, where the icon glyph actually lives.
  */
 .menu-icon-container a {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
   font-family: "Public Sans", sans-serif;
   font-weight: 400;
@@ -827,11 +785,8 @@ a:hover {
   border-radius: 5px;
   padding: 1.75em 1.5em;
   margin: 0 0 3em;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
   gap: 0 3rem;
 }
 
@@ -966,9 +921,7 @@ footer.entry-meta a {
 /* =Layouts
 ----------------------------------------------- */
 .layout-sidebar-left #secondary {
-  -webkit-box-ordinal-group: 0;
-      -ms-flex-order: -1;
-          order: -1;
+  order: -1;
 }
 
 /* =Search and 404 page
@@ -1286,6 +1239,17 @@ object {
   padding: 1.75em 1.5em;
 }
 
+@media (prefers-color-scheme: dark) {
+  /*
+   * The overlay above is tuned for a lighter-blue card against the
+   * light-mode primary color; against dark mode's near-black
+   * --color-primary the same overlay reads as a flat mid-gray, so it
+   * needs a much lower opacity here instead.
+   */
+  #hero-widgets .section-wrap {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
 #hero-widgets .search-form {
   max-width: 36rem;
   display: block;
@@ -1357,12 +1321,12 @@ object {
   font-size: 1.4rem;
   background: var(--color-primary);
   color: #fff;
-  padding: 1.5em 0;
+  padding: 0.75em 0;
   text-align: center;
 }
 
-.site-banner.widgets {
-  padding: 1.5em 0 0.5em;
+.site-banner .widget-area :last-child {
+  margin-bottom: 0;
 }
 
 .site-banner.align-left {
@@ -1512,7 +1476,6 @@ object {
     right: -999em;
     z-index: 99999;
     opacity: 0;
-    -webkit-transition: opacity 0.3s ease-in-out;
     transition: opacity 0.3s ease-in-out;
   }
   .main-navigation li li {
@@ -1587,13 +1550,10 @@ object {
 @media screen and (max-width: 840px) {
   .content-area,
   #secondary {
-    -ms-flex-preferred-size: 100%;
-        flex-basis: 100%;
+    flex-basis: 100%;
   }
   .layout-sidebar-left #secondary {
-    -webkit-box-ordinal-group: 1;
-        -ms-flex-order: 0;
-            order: 0;
+    order: 0;
   }
 }
 @media screen and (max-width: 680px) {
@@ -1640,4 +1600,3 @@ object {
   font-style: italic;
   padding-right: 1.5em;
 }
-/*# sourceMappingURL=style.css.map */

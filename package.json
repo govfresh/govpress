@@ -1,34 +1,13 @@
 {
   "name": "govpress",
-  "version": "1.5.16",
+  "version": "1.5.17",
+  "private": true,
   "scripts": {
-    "watch": "sass --watch scss/style.scss:style.css"
+    "rtl": "node -e \"const fs=require('fs');fs.writeFileSync('style-rtl.css',require('cssjanus').transform(fs.readFileSync('style.css','utf8')))\"",
+    "pot": "wp i18n make-pot . languages/govpress.pot --slug=govpress --domain=govpress --exclude=node_modules,plans,languages",
+    "release": "npm run rtl && npm run pot"
   },
   "devDependencies": {
-    "@lodder/grunt-postcss": "^3.1.1",
-    "autoprefixer": "^10.4.20",
-    "grunt": "^1.0.3",
-    "grunt-contrib-concat": "^1.0.0",
-    "grunt-contrib-uglify-es": "^3.3.0",
-    "grunt-cssjanus": "^0.5.0",
-    "grunt-sass": "^3.0.0",
-    "grunt-wp-i18n": "^1.0.2",
-    "sass": "^1.77.0"
-  },
-  "browserslist": [
-    "last 2 versions",
-    "> 2%"
-  ],
-  "overrides": {
-    "brace-expansion": "^1.1.22",
-    "cross-spawn": "^7.1.1",
-    "glob": "^15.0.5",
-    "js-yaml": "^3.15.3",
-    "lodash": "^4.18.1",
-    "minimatch": "^3.1.2",
-    "nanoid": "^3.3.20",
-    "semver": "^5.7.3",
-    "source-map-js": "^1.2.2",
-    "trim-newlines": "^3.0.1"
+    "cssjanus": "^2.3.0"
   }
 }
