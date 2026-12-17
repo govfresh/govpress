@@ -23,6 +23,23 @@ function govpress_custom_header_setup() {
 }
 add_action( 'after_setup_theme', 'govpress_custom_header_setup' );
 
+/**
+ * Extra attributes for the site title link.
+ *
+ * When the title and tagline are hidden and a logo already links to the
+ * homepage, the hidden title link is taken out of the tab order, so keyboard
+ * focus never lands on something that can't be seen. Screen readers still
+ * read the title.
+ *
+ * @return string Attributes to print inside the site title's <a> tag.
+ */
+function govpress_site_title_link_attributes() {
+	if ( 'blank' === get_header_textcolor() && has_custom_logo() ) {
+		return ' tabindex="-1"';
+	}
+	return '';
+}
+
 if ( ! function_exists( 'govpress_header_style' ) ) :
 /**
  * Styles the header image and text displayed on the blog
@@ -46,8 +63,23 @@ function govpress_header_style() {
 	?>
 		.site-title,
 		.site-description {
-			position: absolute;
+			position: absolute !important;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
 			clip: rect(1px, 1px, 1px, 1px);
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		/* With no logo, the hidden title is the only link home: show it when it has keyboard focus. */
+		.site-title:focus-within {
+			position: static !important;
+			width: auto;
+			height: auto;
+			overflow: visible;
+			clip: auto;
+			clip-path: none;
+			white-space: normal;
 		}
 	<?php
 		// If the user has set a custom color for the text use that

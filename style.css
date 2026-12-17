@@ -810,7 +810,10 @@ a:hover {
   margin-bottom: 1em;
 }
 
-.entry-content a {
+/* Links inside text need an underline, not only color (1.4.1). */
+.entry-content a,
+.entry-summary a,
+.comment-content a {
   text-decoration: underline;
 }
 
@@ -1235,7 +1238,11 @@ object {
 
 #hero-widgets .section-wrap {
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.3);
+  /*
+   * A dark layer, not a light one, so white text keeps its contrast:
+   * on the default #005ea2 it is 9.02:1 (a 30% white layer gave 3.54:1).
+   */
+  background: rgba(0, 0, 0, 0.2);
   padding: 1.75em 1.5em;
 }
 

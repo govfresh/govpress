@@ -93,14 +93,26 @@ function govpress_posted_on() {
 		esc_html( get_the_modified_date() )
 	);
 
+	$posted_on = sprintf( '<a href="%1$s" rel="bookmark">%2$s</a>',
+		esc_url( get_permalink() ),
+		$time_string
+	);
+
+	$author_name = get_the_author();
+
+	// Posts with no author (post_author 0) would print an empty link, so skip the byline.
+	if ( '' === trim( (string) $author_name ) ) {
+		/* translators: %1$s: post date, linked to the post. */
+		printf( __( '<span class="posted-on">Posted on %1$s</span>', 'govpress' ), $posted_on );
+		return;
+	}
+
+	/* translators: %1$s: post date, linked to the post. %2$s: author name, linked to their posts. */
 	printf( __( '<span class="posted-on">Posted on %1$s</span><span class="byline"> by %2$s</span>', 'govpress' ),
-		sprintf( '<a href="%1$s" rel="bookmark">%2$s</a>',
-			esc_url( get_permalink() ),
-			$time_string
-		),
+		$posted_on,
 		sprintf( '<span class="author vcard"><a class="url fn n" href="%1$s">%2$s</a></span>',
 			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-			esc_html( get_the_author() )
+			esc_html( $author_name )
 		)
 	);
 }
