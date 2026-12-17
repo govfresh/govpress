@@ -28,7 +28,7 @@
 
 ### Features
 
-* Designed around WCAG accessibility guidelines
+* Designed around WCAG accessibility guidelines, and checked against WCAG 2.2 AA with axe-core in light and dark mode, left-to-right and right-to-left
 * Automatic light and dark mode, based on the visitor's device settings
 * Configurable banner position, menu placement and colors via the Customizer
 * Optional icon navigation menu for the homepage
@@ -44,6 +44,7 @@ All of the following are set under Appearance > Customize.
 #### Site Identity
 * Upload a logo, plus an optional Dark Mode Logo shown instead when a visitor's device is set to dark mode
 * Site title, tagline and site icon
+* If you turn off "Display Site Title and Tagline", the title is still read by screen readers. With a logo set, keyboard focus skips the hidden title and goes to the logo, which links home
 
 #### Colors
 * Primary Color, Primary Link Color, Primary Link Hover and Header Tagline Color
