@@ -53,7 +53,7 @@ All of the following are set under Appearance > Customize.
 * Applied in light mode only — dark mode always uses the theme's own accessible dark palette, so a chosen color scheme never fights the built-in dark mode
 
 #### Accessibility
-* Keep AAA contrast — when on, a color you pick that is less than 7:1 is not used, and GovPress uses its own color instead. On for new sites. Sites that already had their own colors when they updated to 1.6.0 have it off, so their look doesn't change
+* Keep AAA contrast — when on, a color you pick that is less than 7:1 is not used, and GovPress uses its own color instead. On for new sites. Sites that already had their own colors when they updated to 2.1 have it off, so their look doesn't change
 * Show breadcrumbs — a trail of links like Home / About / Contact above posts, pages, archives and search results. Off by default
 
 #### Banner & Menu Position

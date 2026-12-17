@@ -4,7 +4,7 @@
 
 - Steps 2 to 7: done on `content/wporg-page-copy`. The final copy is in `style.css` and `readme.txt`. It adds dark mode form controls (#206) and the dark mode logo.
 - Decided: add `accessibility-ready`, keep "screen readers" and finish those tests before release, and ship in the next version.
-- Left: finish VoiceOver and NVDA tests, settle the version number (2.0 is already in WordPress.org SVN, the theme says 1.6.0), then steps 1, 8 and 9.
+- Left: finish VoiceOver and NVDA tests, settle the version number (done: 2.1, since 2.0 is already in WordPress.org SVN), then steps 1, 8 and 9.
 
 ## Goal
 

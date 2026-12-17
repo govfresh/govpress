@@ -46,7 +46,7 @@ Read the guide at https://github.com/govfresh/govpress/wiki, or open an issue at
 
 == Changelog ==
 
-= 1.6.0 =
+= 2.1 =
 * Meets WCAG 2.2 AA, plus every WCAG 2.2 AAA rule a theme can control: 7:1 color contrast, strong focus rings, 44px targets, reduced motion and short lines of text.
 * New default blue (#1a4480) and a warning in the Customizer when a color is too faint to read.
 * New Accessibility section in the Customizer: Keep AAA contrast, and Show breadcrumbs.
