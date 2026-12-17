@@ -1,6 +1,6 @@
 # GovPress
 
-[GovPress](https://github.com/govfresh/govpress) is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required.
+[GovPress](https://github.com/govfresh/govpress) is a free WordPress theme for government websites. It helps cities, counties, states, schools and public agencies build sites that everyone can use. It meets WCAG 2.2 AA, plus the stricter AAA rules that a theme can control. Dark mode turns on by itself when a visitor's device is set to dark, and form fields, checkboxes and drop-down lists switch too.
 
 ![GovPress screenshot](screenshot.png)
 
@@ -94,6 +94,8 @@ npm run rtl         # make style-rtl.css from style.css
 npm run pot         # make languages/govpress.pot (uses WP-CLI)
 npm run release     # both
 ```
+
+The [WordPress.org page](https://wordpress.org/themes/govpress/) comes from the `Description:` and `Tags:` lines in `style.css` and from `readme.txt`. Add each release to the changelog in `readme.txt`. See [Development](https://github.com/govfresh/govpress/wiki/Development).
 
 ### Credits
 
