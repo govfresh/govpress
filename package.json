@@ -1,6 +1,6 @@
 {
   "name": "govpress",
-  "version": "1.6.0",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "rtl": "node -e \"const fs=require('fs');fs.writeFileSync('style-rtl.css',require('cssjanus').transform(fs.readFileSync('style.css','utf8')))\"",

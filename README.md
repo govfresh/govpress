@@ -1,6 +1,6 @@
 # GovPress
 
-[GovPress](https://github.com/govfresh/govpress) is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required.
+[GovPress](https://github.com/govfresh/govpress) is a free WordPress theme for government websites. It helps cities, counties, states, schools and public agencies build sites that everyone can use. It meets WCAG 2.2 AA, plus the stricter AAA rules that a theme can control. Dark mode turns on by itself when a visitor's device is set to dark, and form fields, checkboxes and drop-down lists switch too.
 
 ![GovPress screenshot](screenshot.png)
 
@@ -53,7 +53,7 @@ All of the following are set under Appearance > Customize.
 * Applied in light mode only — dark mode always uses the theme's own accessible dark palette, so a chosen color scheme never fights the built-in dark mode
 
 #### Accessibility
-* Keep AAA contrast — when on, a color you pick that is less than 7:1 is not used, and GovPress uses its own color instead. On for new sites. Sites that already had their own colors when they updated to 1.6.0 have it off, so their look doesn't change
+* Keep AAA contrast — when on, a color you pick that is less than 7:1 is not used, and GovPress uses its own color instead. On for new sites. Sites that already had their own colors when they updated to 2.1 have it off, so their look doesn't change
 * Show breadcrumbs — a trail of links like Home / About / Contact above posts, pages, archives and search results. Off by default
 
 #### Banner & Menu Position
@@ -94,6 +94,8 @@ npm run rtl         # make style-rtl.css from style.css
 npm run pot         # make languages/govpress.pot (uses WP-CLI)
 npm run release     # both
 ```
+
+The [WordPress.org page](https://wordpress.org/themes/govpress/) comes from the `Description:` and `Tags:` lines in `style.css` and from `readme.txt`. Add each release to the changelog in `readme.txt`. See [Development](https://github.com/govfresh/govpress/wiki/Development).
 
 ### Credits
 

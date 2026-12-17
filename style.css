@@ -4,8 +4,8 @@ Theme Name: GovPress
 Theme URI: https://github.com/govfresh/govpress
 Author: GovFresh
 Author URI: https://govfresh.com
-Description: GovPress is a free WordPress theme for government and public-sector websites, designed around WCAG accessibility guidelines with automatic light and dark mode that follows each visitor's device settings — no toggle required. Banner position, menu placement, colors, and an optional icon navigation menu are all configurable from the Customizer, without touching code. All code is peer reviewed and patches are welcome via GitHub: https://github.com/govfresh/govpress. Documentation: https://github.com/govfresh/govpress/wiki. Release notes: https://github.com/govfresh/govpress/releases.
-Version: 1.6.0
+Description: GovPress is a free WordPress theme for government websites. It helps cities, counties, states, schools and public agencies build sites that everyone can use. GovPress meets WCAG 2.2 AA. That covers the accessibility rules in Section 508 and the ADA, and goes a step further. It also meets the stricter AAA rules that a theme can control. Text has strong contrast, and buttons are big and easy to tap. We test each release with screen readers and other tools, in light and dark mode. Your own pages still need care, and the guide shows you how. Dark mode turns on by itself when a visitor's phone or computer is set to dark. Form fields, checkboxes and drop-down lists switch too, so nothing stays bright white. You can add a second logo just for dark mode. You can pick your colors, logo, menus and layout. You can add a top banner, like a notice that this is an official government site. You do it all in the Customizer. You don't need to write code. GovPress loads fast and works well on phones. It keeps its fonts on your own server, so it does not send visitor data to outside font services. It works in many languages, including ones that read right to left. It is open source. GovFresh has made it free for government websites since 2014. Guide: https://github.com/govfresh/govpress/wiki. What's new: https://github.com/govfresh/govpress/releases. Help improve it: https://github.com/govfresh/govpress.
+Version: 2.1
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -13,7 +13,7 @@ License: GNU General Public License v2 or later
 License URI: LICENSE
 Text Domain: govpress
 Domain Path: /languages/
-Tags: two-columns, custom-header, custom-menu, featured-image-header, full-width-template, translation-ready
+Tags: one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-image-header, featured-images, footer-widgets, full-width-template, post-formats, rtl-language-support, theme-options, threaded-comments, translation-ready, blog, news
 
 This theme, like WordPress, is licensed under the GPL.
 Use it to make something cool, have fun, and share what you've learned with others.
