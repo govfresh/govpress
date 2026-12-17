@@ -15,13 +15,13 @@ get_header(); ?>
 	<div id="primary" class="content-area">
 		<div id="main" class="site-main" role="main">
 
+			<?php govpress_breadcrumbs(); ?>
+
 			<?php while ( have_posts() ) : the_post(); ?>
 
 				<?php get_template_part( 'content', 'page' ); ?>
 
-				<?php if ( function_exists( 'yoast_breadcrumb' ) ) {
-					yoast_breadcrumb( '<div class="breadcrumb">', '</div>' );
-				} ?>
+				<?php govpress_yoast_breadcrumbs(); ?>
 
 				<?php
 					// If comments are open or we have at least one comment, load up the comment template

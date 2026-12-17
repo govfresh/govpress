@@ -68,6 +68,16 @@ if ( post_password_required() ) {
 		<p class="no-comments"><?php _e( 'Comments are closed.', 'govpress' ); ?></p>
 	<?php endif; ?>
 
-	<?php comment_form(); ?>
+	<?php
+		// Say what happens after someone submits a comment (3.3.5).
+		if ( get_option( 'comment_moderation' ) || get_option( 'comment_previously_approved' ) ) {
+			$govpress_comment_help = __( 'Your comment may need to be approved before it shows on this page.', 'govpress' );
+		} else {
+			$govpress_comment_help = __( 'Your comment shows on this page as soon as you submit it.', 'govpress' );
+		}
+		comment_form( array(
+			'comment_notes_after' => '<p class="comment-notes-after">' . esc_html( $govpress_comment_help ) . '</p>',
+		) );
+	?>
 
 </div><!-- #comments -->

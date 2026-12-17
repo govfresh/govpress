@@ -16,6 +16,8 @@ get_header(); ?>
 	<div id="primary" class="content-area">
 		<div id="main" class="site-main" role="main">
 
+			<?php govpress_breadcrumbs(); ?>
+
 		<?php if ( have_posts() ) : ?>
 
 			<?php /* Start the Loop */ ?>

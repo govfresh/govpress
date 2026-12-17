@@ -28,7 +28,7 @@
 
 ### Features
 
-* Designed around WCAG accessibility guidelines, and checked against WCAG 2.2 AA with axe-core in light and dark mode, left-to-right and right-to-left
+* Meets WCAG 2.2 AA, plus every WCAG 2.2 AAA rule a theme can control (7:1 color contrast, 44px targets, strong focus rings, reduced motion, short lines of text and more). Checked with axe-core and by hand in light and dark mode, left-to-right and right-to-left. See [Accessibility](https://github.com/govfresh/govpress/wiki/Accessibility) for what is left to site owners
 * Automatic light and dark mode, based on the visitor's device settings
 * Configurable banner position, menu placement and colors via the Customizer
 * Optional icon navigation menu for the homepage
@@ -48,7 +48,13 @@ All of the following are set under Appearance > Customize.
 
 #### Colors
 * Primary Color, Primary Link Color, Primary Link Hover and Header Tagline Color
+* The defaults are a darker blue (`#1a4480`, hover `#162e51`) with at least 7:1 contrast
+* A warning shows under a color when it is too faint to read easily (less than 7:1)
 * Applied in light mode only — dark mode always uses the theme's own accessible dark palette, so a chosen color scheme never fights the built-in dark mode
+
+#### Accessibility
+* Keep AAA contrast — when on, a color you pick that is less than 7:1 is not used, and GovPress uses its own color instead. On for new sites. Sites that already had their own colors when they updated to 1.6.0 have it off, so their look doesn't change
+* Show breadcrumbs — a trail of links like Home / About / Contact above posts, pages, archives and search results. Off by default
 
 #### Banner & Menu Position
 * Site Banner Position (top or bottom of page) and Alignment (center or left) — displays "Powered by GovPress" or the "Banner Text" widget area, for example an official government website notice

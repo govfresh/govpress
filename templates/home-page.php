@@ -30,7 +30,7 @@ get_header(); ?>
 						</div><!-- .entry-content -->
 					<?php endif ?>
 
-					<?php edit_post_link( __( 'Edit', 'govpress' ), '<footer class="entry-meta"><span class="edit-link">', '</span></footer>' ); ?>
+					<?php edit_post_link( govpress_edit_link_text(), '<footer class="entry-meta"><span class="edit-link">', '</span></footer>' ); ?>
 
 
 				</article><!-- #post-## -->

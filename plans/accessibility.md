@@ -1,5 +1,11 @@
 # Accessibility: fix AA, then get as close to WCAG 2.2 AAA as a theme can
 
+## Status
+
+- Part 1: done, merged in #204.
+- Part 2: built on `feat/a11y-aaa` (version 1.6.0). Both open questions were decided yes: the default blue is now `#1a4480`, and breadcrumbs are built in, off by default.
+- Left to do by hand: VoiceOver (Safari), NVDA (Firefox), Firefox in general, and macOS Increase Contrast.
+
 ## Goal
 
 1. Fix the three WCAG 2.2 AA failures found on 2026-12-16 (part 1). These ship first.

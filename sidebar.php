@@ -8,7 +8,7 @@
 
 <?php if ( get_theme_mod( 'theme_layout', 'sidebar-right' ) != 'single-column' ) : ?>
 
-	<div id="secondary" class="widget-area" role="complementary">
+	<div id="secondary" class="widget-area" role="complementary" aria-label="<?php esc_attr_e( 'Sidebar', 'govpress' ); ?>">
 		<?php do_action( 'before_sidebar' ); ?>
 		<?php if ( ! dynamic_sidebar( 'primary' ) ) : ?>
 

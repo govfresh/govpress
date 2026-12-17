@@ -56,11 +56,11 @@ function govpress_site_banner() {
 	<div class="<?php echo esc_attr( $class ); ?>">
 		<div class="col-width">
 			<?php if ( is_active_sidebar( 'footer-text' ) ) : ?>
-				<div class="widget-area" role="complementary">
+				<div class="widget-area" role="complementary" aria-label="<?php esc_attr_e( 'Site banner', 'govpress' ); ?>">
 					<?php dynamic_sidebar( 'footer-text' ); ?>
 				</div>
 			<?php else : ?>
-				<?php printf( __( 'Powered by %s', 'govpress' ), '<a href="https://github.com/govfresh/govpress">GovPress</a>' ); ?>
+				<?php /* translators: %s: link to GovPress. */ printf( __( 'Powered by %s', 'govpress' ), '<a href="https://github.com/govfresh/govpress">GovPress</a>' ); ?>
 			<?php endif; ?>
 		</div><!-- .col-width -->
 	</div><!-- .site-banner -->

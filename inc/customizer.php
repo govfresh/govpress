@@ -97,7 +97,7 @@ function govpress_customize_register( $wp_customize ) {
 	}
 
 	$wp_customize->add_setting( 'govpress[primary_color]', array(
-		'default' => '#005ea2',
+		'default' => '#1a4480',
 		'type' => 'option',
 		'sanitize_callback' => 'sanitize_hex_color'
 	) );
@@ -109,7 +109,7 @@ function govpress_customize_register( $wp_customize ) {
 	) ) );
 
 	$wp_customize->add_setting( 'govpress[primary_link_color]', array(
-		'default' => '#005ea2',
+		'default' => '#1a4480',
 		'type' => 'option',
 		'sanitize_callback' => 'sanitize_hex_color'
 	) );
@@ -121,7 +121,7 @@ function govpress_customize_register( $wp_customize ) {
 	) ) );
 
 	$wp_customize->add_setting( 'govpress[primary_link_hover]', array(
-		'default' => '#005ea2',
+		'default' => '#162e51',
 		'type' => 'option',
 		'sanitize_callback' => 'sanitize_hex_color'
 	) );
@@ -214,6 +214,23 @@ function govpress_inline_styles() {
 
 	$options = get_option( 'govpress', false );
 
+	// With "Keep AAA contrast" on, a chosen color is only used when it has at
+	// least 7:1 contrast where it is shown (see inc/accessibility.php).
+	$aaa         = govpress_aaa_contrast();
+	$backgrounds = govpress_light_backgrounds();
+
+	if ( $aaa && is_array( $options ) ) {
+		$text_keys = array( 'header_taglinecolor', 'primary_link_color', 'primary_link_hover' );
+		foreach ( $text_keys as $key ) {
+			if ( isset( $options[ $key ] ) && ! govpress_meets_aaa( $options[ $key ], $backgrounds ) ) {
+				unset( $options[ $key ] );
+			}
+		}
+		if ( isset( $options['primary_color'] ) && ! govpress_meets_aaa( $options['primary_color'], array( '#ffffff' ) ) ) {
+			unset( $options['primary_color'] );
+		}
+	}
+
 	if ( $options ) {
 		if ( isset( $options['header_taglinecolor'] ) ) {
 			// Light mode only: dark mode uses the theme's own --color-text
@@ -236,8 +253,11 @@ function govpress_inline_styles() {
 			// since a light-mode link color isn't guaranteed to stay AA-compliant
 			// against a dark background.
 			$output .= "@media (prefers-color-scheme: light) { #content a { color:" . $color . " } #menu-icon a, .menu-icon-container a:before { color:" . $color . " } }\n";
-			// Background fill with white text: safe in both modes.
-			$output .= "button, .button, input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"] { background: " . $color . " }\n";
+			// Background fill with white text: safe in both modes, as long as
+			// white text on it is readable.
+			if ( ! $aaa || govpress_meets_aaa( $color, array( '#ffffff' ) ) ) {
+				$output .= "button, .button, input[type=\"button\"], input[type=\"reset\"], input[type=\"submit\"] { background: " . $color . " }\n";
+			}
 		}
 
 		if ( isset( $options['primary_link_hover'] ) ) {
