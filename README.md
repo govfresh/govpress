@@ -29,7 +29,7 @@
 ### Features
 
 * Meets WCAG 2.2 AA, plus every WCAG 2.2 AAA rule a theme can control (7:1 color contrast, 44px targets, strong focus rings, reduced motion, short lines of text and more). Checked with axe-core and by hand in light and dark mode, left-to-right and right-to-left. See [Accessibility](https://github.com/govfresh/govpress/wiki/Accessibility) for what is left to site owners
-* Automatic light and dark mode, based on the visitor's device settings
+* Automatic light and dark mode, based on the visitor's device settings. Form controls the browser draws (checkboxes, radios, select lists, date pickers, scrollbars) switch too
 * Configurable banner position, menu placement and colors via the Customizer
 * Optional icon navigation menu for the homepage
 * Self-hosted fonts (Public Sans, Font Awesome) — no external font requests
